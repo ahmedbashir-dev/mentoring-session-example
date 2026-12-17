@@ -1,0 +1,23 @@
+name: Selenium Pytest CI
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  run-ui-tests:
+    name: Run Selenium Tests
+    runs-on: ubuntu-latest
+    env:
+      HEADLESS: true
+      BASE_URL: ${{ secrets.BASE_URL }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Setup Python on Runner
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Execute selenium tests
+        run: python -m pytest -v
+
