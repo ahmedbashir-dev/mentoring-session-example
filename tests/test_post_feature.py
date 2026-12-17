@@ -1,4 +1,5 @@
 import pytest
+
 from utils.data_loader import load_json
 
 data = load_json("post_captions.json")
