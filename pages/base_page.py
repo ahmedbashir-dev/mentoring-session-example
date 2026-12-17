@@ -1,13 +1,14 @@
 from selenium.common import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from config.config import config_obj
 
 
 class BasePage:
 
-    def __init__(self, driver, timeout=10):
+    def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, timeout)
+        self.wait = WebDriverWait(driver, config_obj.DEFAULT_TIMEOUT)
 
     def open(self, url):
         self.driver.get(url)
@@ -34,7 +35,7 @@ class BasePage:
     def get_text(self, locator):
         return self.find(locator).text
 
-    def is_visible(self, locator, timeout=5):
+    def is_visible(self, locator, timeout=config_obj.VISIBILITY_DEFAULT_TIMEOUT):
         """Return True if element is visible within timeout"""
         try:
             WebDriverWait(self.driver, timeout).until(
