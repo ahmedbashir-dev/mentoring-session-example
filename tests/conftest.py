@@ -1,7 +1,8 @@
 import pytest
 from selenium import webdriver
-from pages.login_page import LoginPage
+
 from config.config import config_obj
+from pages.login_page import LoginPage
 
 
 @pytest.fixture

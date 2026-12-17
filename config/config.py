@@ -18,5 +18,3 @@ class Config:
 
 
 config_obj = Config()
-
-
